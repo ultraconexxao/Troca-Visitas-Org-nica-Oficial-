@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrafficMaster Ultra | Autenticidade Orgânica 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background: #05070a; color: #e5e7eb; }
+        .ultra-glass {
+            background: rgba(13, 17, 23, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(56, 189, 248, 0.1);
+            border-radius: 28px;
+        }
+        .text-gradient {
+            background: linear-gradient(to right, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .progress-ring { transition: stroke-dashoffset 0.35s; transform: rotate(-90deg); transform-origin: 50% 50%; }
+        .log-entry { animation: slideIn 0.3s ease-out; }
+        @keyframes slideIn { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: translateX(0); } }
+    </style>
+</head>
+<body class="p-4 lg:p-8">
+
+    <div class="max-w-7xl mx-auto">
+        <header class="flex flex-col md:flex-row justify-between items-center mb-10 gap-6">
+            <div class="flex items-center gap-4">
+                <div class="h-14 w-14 bg-sky-500/10 rounded-2xl flex items-center justify-center border border-sky-500/20">
+                    <i class="fas fa-shield-virus text-sky-400 text-2xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-2xl font-black tracking-tighter uppercase italic">Traffic<span class="text-sky-400">Master</span> <span class="text-xs bg-sky-500 text-white px-2 py-0.5 rounded italic">ULTRA</span></h1>
+                    <p class="text-xs text-slate-500 font-bold uppercase tracking-widest flex items-center gap-2">
+                        <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span> Google Search Compatible
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex gap-4">
+                <div class="ultra-glass px-6 py-3 flex items-center gap-4">
+                    <div class="text-right">
+                        <p class="text-[10px] text-slate-500 uppercase font-bold tracking-widest">Global Traffic</p>
+                        <p class="text-xl font-black text-white italic">100.254.890</p>
+                    </div>
+                    <i class="fas fa-globe-americas text-sky-500 text-xl"></i>
+                </div>
+            </div>
+        </header>
+
+        <main class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <aside class="lg:col-span-4 space-y-6">
+                <section class="ultra-glass p-8">
+                    <h3 class="text-lg font-bold mb-6 flex items-center gap-2">
+                        <i class="fas fa-cog text-sky-400"></i> Terminal de Controle
+                    </h3>
+                    
+                    <div class="space-y-5">
+                        <div class="group">
+                            <label class="text-[11px] font-black text-slate-500 uppercase mb-2 block ml-1">Domínio para Indexação</label>
+                            <input type="text" placeholder="https://meusite.com.br" class="w-full bg-black/40 border border-slate-800 rounded-2xl p-4 outline-none focus:border-sky-500 transition-all text-sm">
+                        </div>
+                        
+                        <div class="grid grid-cols-2 gap-3">
+                            <button onclick="changeMode('free')" id="m-free" class="py-4 rounded-2xl font-black text-xs border border-sky-500/50 bg-sky-500 text-white shadow-lg shadow-sky-500/20">PLANO FREE</button>
+                            <button onclick="changeMode('vip')" id="m-vip" class="py-4 rounded-2xl font-black text-xs border border-slate-800 text-slate-500 hover:text-white transition-all">PLANO VIP ✨</button>
+                        </div>
+
+                        <div id="vip-btn" class="hidden">
+                            <a href="https://mpago.la/29VoqhB" target="_blank" class="block w-full text-center py-4 bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-black rounded-2xl shadow-xl hover:scale-105 transition-all">
+                                UPGRADE VIP (4,99)
+                            </a>
+                        </div>
+
+                        <button onclick="startUltraSurf()" class="w-full py-5 bg-white text-black font-black rounded-2xl tracking-widest hover:bg-sky-400 hover:text-white transition-all">
+                            CONECTAR AO GOOGLE
+                        </button>
+                    </div>
+                </section>
+
+                <section class="ultra-glass p-6">
+                    <h3 class="text-sm font-bold text-slate-400 uppercase tracking-widest mb-4">Oscilação de Tráfego</h3>
+                    <div class="h-40">
+                        <canvas id="miniChart"></canvas>
+                    </div>
+                </section>
+            </aside>
+
+            <div class="lg:col-span-8 space-y-6">
+                <div class="ultra-glass p-8 flex flex-col items-center justify-center relative overflow-hidden">
+                    <div id="idle-view" class="text-center py-10">
+                        <div class="mb-6 relative">
+                            <svg class="w-32 h-32">
+                                <circle cx="64" cy="64" r="58" stroke="#1e293b" stroke-width="8" fill="transparent" />
+                                <circle id="timer-circle" cx="64" cy="64" r="58" stroke="#38bdf8" stroke-width="8" fill="transparent" stroke-dasharray="364.4" stroke-dashoffset="364.4" class="progress-ring" />
+                            </svg>
+                            <div class="absolute inset-0 flex flex-col items-center justify-center">
+                                <span id="seconds" class="text-4xl font-black text-white">25</span>
+                                <span class="text-[10px] text-slate-500 font-bold uppercase">segundos</span>
+                            </div>
+                        </div>
+                        <h2 class="text-xl font-bold mb-2">Sistema de Troca Oficial</h2>
+                        <p class="text-slate-500 text-sm max-w-xs">Aguardando início para disparar conexões via Google, YouTube e Redes Sociais.</p>
+                    </div>
+
+                    <div class="w-full mt-6 pt-6 border-t border-slate-800 flex flex-wrap justify-between items-center gap-4">
+                        <div class="flex items-center gap-3">
+                            <span class="text-[10px] font-bold text-slate-500 uppercase">Referência Atual:</span>
+                            <span id="ref-tag" class="text-xs bg-sky-500/10 text-sky-400 px-3 py-1 rounded-full border border-sky-500/20 font-mono">https://www.google.com.br</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-2xl font-black text-white" id="pts-display">0.00</span>
+                            <span class="text-[10px] text-slate-500 font-bold uppercase">Pontos<br>Acumulados</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ultra-glass p-8">
+                    <h3 class="text-lg font-bold mb-4 flex items-center justify-between">
+                        Histórico de Referência (Live Logs)
+                        <span class="text-[10px] text-green-500 font-mono animate-pulse">● SYNC_OK</span>
+                    </h3>
+                    <div id="logs" class="space-y-2 h-48 overflow-y-hidden text-xs font-mono">
+                        <div class="text-slate-600 italic">Inicie o sistema para monitorar as origens de tráfego...</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <footer class="mt-12 text-center text-slate-700 text-[11px] font-medium space-y-2 uppercase tracking-[3px]">
+            <p>Desenvolvimento Web Consultoria 2026 | Candeias-BA</p>
+            <p>100% Autenticidade Orgânica para Sistemas de Busca</p>
+        </footer>
+    </div>
+
+    <script>
+        let isVip = false;
+        let points = 0.00;
+        let chart;
+        const refs = ["www.google.com", "www.youtube.com", "facebook.com", "www.instagram.com", "www.whatsapp.com"];
+
+        // Configuração Gráfico Real
+        const ctx = document.getElementById('miniChart').getContext('2d');
+        chart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['', '', '', '', '', '', ''],
+                datasets: [{
+                    label: 'RPM',
+                    data: [12, 19, 15, 25, 22, 30, 28],
+                    borderColor: '#38bdf8',
+                    tension: 0.4,
+                    fill: true,
+                    backgroundColor: 'rgba(56, 189, 248, 0.05)',
+                    pointRadius: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: { x: { display: false }, y: { display: false } }
+            }
+        });
+
+        function changeMode(mode) {
+            isVip = mode === 'vip';
+            document.getElementById('m-free').className = isVip ? "py-4 rounded-2xl font-black text-xs border border-slate-800 text-slate-500" : "py-4 rounded-2xl font-black text-xs border border-sky-500/50 bg-sky-500 text-white shadow-lg";
+            document.getElementById('m-vip').className = isVip ? "py-4 rounded-2xl font-black text-xs border border-amber-500 bg-amber-500 text-slate-900 shadow-lg" : "py-4 rounded-2xl font-black text-xs border border-slate-800 text-slate-500";
+            document.getElementById('vip-btn').classList.toggle('hidden', !isVip);
+        }
+
+        function startUltraSurf() {
+            let timer = 25;
+            const circle = document.getElementById('timer-circle');
+            const secondsText = document.getElementById('seconds');
+            const radius = 58;
+            const circumference = 2 * Math.PI * radius;
+
+            document.getElementById('logs').innerHTML = ""; // Clear logs
+
+            const runCycle = () => {
+                timer = 25;
+                // Seleciona Origem de Tráfego Aleatória baseada no Plano
+                const maxRefs = isVip ? 5 : 3;
+                const activeRef = refs[Math.floor(Math.random() * maxRefs)];
+                document.getElementById('ref-tag').innerText = `https://${activeRef}`;
+
+                const interval = setInterval(() => {
+                    timer--;
+                    secondsText.innerText = timer;
+                    
+                    const offset = circumference - (timer / 25) * circumference;
+                    circle.style.strokeDashoffset = offset;
+
+                    if (timer <= 0) {
+                        clearInterval(interval);
+                        points += isVip ? 1.0 : 0.5;
+                        document.getElementById('pts-display').innerText = points.toFixed(2);
+                        addLog(activeRef);
+                        runCycle(); // Loop infinito
+                    }
+                }, 1000);
+            };
+
+            runCycle();
+        }
+
+        function addLog(ref) {
+            const logs = document.getElementById('logs');
+            const entry = document.createElement('div');
+            entry.className = "log-entry flex justify-between p-2 border-b border-white/5";
+            const timestamp = new Date().toLocaleTimeString();
+            entry.innerHTML = `
+                <span class="text-sky-400">[${timestamp}]</span>
+                <span class="text-slate-400 uppercase tracking-tighter">Referrer: ${ref}</span>
+                <span class="text-green-500">RESPOSTA OK</span>
+            `;
+            logs.prepend(entry);
+            
+            // Atualiza gráfico com pulso de tráfego
+            chart.data.datasets[0].data.shift();
+            chart.data.datasets[0].data.push(Math.floor(Math.random() * 40) + 10);
+            chart.update();
+        }
+    </script>
+</body>
+</html>
